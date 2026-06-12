@@ -1,0 +1,137 @@
+.footer {
+  background-color: var(--primary-dark);
+  color: var(--text-light);
+  padding: var(--spacing-24) var(--spacing-8) var(--spacing-8);
+  border-radius: var(--border-radius-lg) var(--border-radius-lg) 0 0;
+  margin-top: var(--spacing-16);
+}
+
+@media (max-width: 768px) {
+  .footer {
+    padding: var(--spacing-16) var(--spacing-4) var(--spacing-8);
+  }
+}
+
+.container {
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.topSection {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--spacing-4);
+  margin-bottom: var(--spacing-24);
+}
+
+.headline {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--spacing-6);
+}
+
+.bottomSection {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: var(--spacing-12);
+  align-items: start;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: var(--spacing-8);
+}
+
+@media (max-width: 1024px) {
+  .bottomSection {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-8);
+  }
+}
+
+.logoSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-6);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  font-weight: 600;
+  font-size: 1.25rem;
+  letter-spacing: 0.02em;
+}
+
+.socialLinks {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+}
+
+.socialLinks a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.05);
+  color: var(--text-light);
+  transition: all var(--transition-fast);
+}
+
+.socialLinks a:hover {
+  background-color: var(--gold);
+  color: var(--primary-dark);
+  transform: translateY(-2px);
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-8);
+  justify-content: center;
+}
+
+@media (max-width: 1024px) {
+  .nav {
+    justify-content: flex-start;
+  }
+}
+
+.navLink {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.7);
+  transition: color var(--transition-fast);
+}
+
+.navLink:hover {
+  color: var(--text-light);
+}
+
+.contact {
+  text-align: right;
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.6;
+}
+
+@media (max-width: 1024px) {
+  .contact {
+    text-align: left;
+  }
+}
+
+.contact a {
+  display: block;
+  transition: color var(--transition-fast);
+}
+
+.contact a:hover {
+  color: var(--text-light);
+}

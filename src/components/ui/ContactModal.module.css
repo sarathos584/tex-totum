@@ -1,0 +1,72 @@
+.container {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(4px);
+}
+
+.modalWrapper {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  max-height: 90vh;
+  padding: var(--spacing-4);
+  z-index: 101;
+  display: flex;
+}
+
+.modalContent {
+  position: relative;
+  width: 100%;
+  background-color: var(--text-light);
+  border-radius: var(--border-radius-lg);
+  padding: var(--spacing-12) var(--spacing-12);
+  overflow-y: auto;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+@media (max-width: 768px) {
+  .modalContent {
+    padding: var(--spacing-8);
+  }
+}
+
+.closeButton {
+  position: absolute;
+  top: var(--spacing-6);
+  right: var(--spacing-6);
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  transition: all var(--transition-fast);
+}
+
+.closeButton:hover {
+  background-color: var(--background);
+  color: var(--primary-dark);
+}
+
+.title {
+  font-size: clamp(2rem, 4vw, 2.5rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--primary-dark);
+  margin-bottom: var(--spacing-12);
+}

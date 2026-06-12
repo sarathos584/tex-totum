@@ -1,0 +1,112 @@
+.advantages {
+  padding: var(--spacing-24) 0;
+  background-color: var(--background);
+}
+
+.heading {
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  font-weight: 500;
+  margin-bottom: var(--spacing-16);
+  color: var(--text-primary);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--spacing-4);
+}
+
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-6);
+  }
+}
+
+@media (max-width: 640px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card {
+  background-color: var(--text-light);
+  border-radius: var(--border-radius-lg);
+  padding: var(--spacing-8);
+  display: flex;
+  flex-direction: column;
+  transition: all var(--transition-normal);
+  height: 100%;
+  min-height: 380px;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 400%;
+  min-width: 1200px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-color: var(--gold); /* Gold Splash */
+  transform: translate(50%, -50%) scale(0);
+  transform-origin: center;
+  transition: transform 0.6s cubic-bezier(0.7, 0, 0.3, 1);
+  z-index: -1;
+}
+
+.card:hover::before {
+  transform: translate(50%, -50%) scale(1);
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+.iconContainer {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background-color: var(--primary-dark);
+  color: var(--text-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: auto; /* Pushes the text to the bottom */
+  transition: all var(--transition-normal);
+}
+
+.card:hover .iconContainer {
+  background-color: var(--foreground);
+  color: var(--gold);
+}
+
+.title {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--text-primary);
+  margin-top: var(--spacing-16);
+  margin-bottom: var(--spacing-4);
+  transition: color var(--transition-normal);
+}
+
+.card:hover .title {
+  color: var(--foreground);
+}
+
+.description {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  transition: color var(--transition-normal);
+}
+
+.card:hover .description {
+  color: var(--foreground);
+}

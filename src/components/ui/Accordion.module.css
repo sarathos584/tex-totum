@@ -1,0 +1,89 @@
+.item {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.item:last-child {
+  border-bottom: none;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: var(--spacing-6) 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  font-size: 1.125rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  transition: color var(--transition-fast);
+}
+
+.header:hover {
+  color: var(--accent);
+}
+
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--transition-normal);
+  color: var(--text-secondary);
+}
+
+.expanded .icon:not(.noRotate) {
+  transform: rotate(45deg);
+}
+
+.expanded .header {
+  color: var(--accent);
+}
+
+.contentWrapper {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--transition-normal);
+}
+
+.expanded .contentWrapper {
+  grid-template-rows: 1fr;
+}
+
+.content {
+  overflow: hidden;
+  padding-bottom: 0;
+  padding-right: var(--spacing-12);
+  color: var(--text-secondary);
+  line-height: 1.6;
+  opacity: 0;
+  transition: opacity var(--transition-normal), padding-bottom var(--transition-normal);
+}
+
+.expanded .content {
+  opacity: 1;
+  padding-bottom: var(--spacing-6);
+}
+
+/* Dark theme overrides for Services section */
+.dark .header {
+  color: var(--text-light);
+}
+
+.dark .header:hover {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.dark .item {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dark .content {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.dark .expanded .header {
+  color: var(--text-light);
+}

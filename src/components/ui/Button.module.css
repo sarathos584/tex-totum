@@ -1,0 +1,172 @@
+/* Base Fill Effect */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-4);
+  padding: var(--spacing-2) var(--spacing-2) var(--spacing-2) var(--spacing-6);
+  border-radius: var(--border-radius-full);
+  font-weight: 500;
+  font-size: 0.875rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  transition: color 0.4s ease;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  border: 0;
+}
+
+.button::before {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 0%;
+  width: 250%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  transform-origin: center;
+  transition: transform 0.6s cubic-bezier(0.7, 0, 0.3, 1);
+  z-index: -1;
+}
+
+.button:hover::before {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* Primary Variant */
+.primary {
+  background-color: var(--primary-dark);
+  color: var(--text-light);
+}
+
+.primary::before {
+  background-color: var(--gold);
+}
+
+.primary:hover {
+  color: var(--foreground);
+}
+
+/* Secondary Variant */
+.secondary {
+  background-color: var(--text-light);
+  color: var(--foreground);
+}
+
+.secondary::before {
+  background-color: var(--gold);
+}
+
+.secondary:hover {
+  color: var(--foreground);
+}
+
+/* Outline Variant */
+.outline {
+  background-color: transparent;
+  color: var(--foreground);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.outline::before {
+  background-color: var(--gold);
+}
+
+.outline:hover {
+  color: var(--foreground);
+  border-color: transparent;
+}
+
+/* Dark Outline Variant */
+.outlineDark {
+  background-color: transparent;
+  color: var(--text-light);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.outlineDark::before {
+  background-color: var(--gold);
+}
+
+.outlineDark:hover {
+  color: var(--foreground);
+  border-color: transparent;
+}
+
+/* Solid Gold Variant */
+.solidGold {
+  background-color: var(--gold);
+  color: var(--foreground);
+}
+
+.solidGold::before {
+  background-color: var(--foreground);
+}
+
+.solidGold:hover {
+  color: var(--gold);
+}
+
+/* Icon Container */
+.iconContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  transition: all var(--transition-normal);
+}
+
+.primary .iconContainer {
+  background-color: var(--text-light);
+  color: var(--foreground);
+}
+
+.primary:hover .iconContainer {
+  background-color: var(--foreground);
+  color: var(--gold);
+}
+
+.secondary .iconContainer,
+.outline .iconContainer {
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+.secondary:hover .iconContainer,
+.outline:hover .iconContainer {
+  background-color: var(--foreground);
+  color: var(--gold);
+}
+
+.outlineDark .iconContainer {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: var(--text-light);
+}
+
+.outlineDark:hover .iconContainer {
+  background-color: var(--foreground);
+  color: var(--gold);
+}
+
+.solidGold .iconContainer {
+  background-color: var(--foreground);
+  color: var(--gold);
+}
+
+.solidGold:hover .iconContainer {
+  background-color: var(--gold);
+  color: var(--foreground);
+}
+
+.button:hover .iconContainer {
+  transform: rotate(45deg); /* Arrow to the right */
+}
+
+/* If no icon, adjust padding */
+.noIcon {
+  padding-right: var(--spacing-6);
+}

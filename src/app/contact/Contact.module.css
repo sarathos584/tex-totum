@@ -1,0 +1,142 @@
+.main {
+  min-height: 100vh;
+  background-color: var(--background);
+  padding-top: var(--spacing-32); /* Space for navbar */
+}
+
+.heroSection {
+  background-color: var(--primary-dark);
+  color: var(--text-light);
+  padding: var(--spacing-24) var(--spacing-8);
+  border-radius: var(--border-radius-lg);
+  margin: 0 var(--spacing-4);
+  position: relative;
+  overflow: hidden;
+}
+
+@media (max-width: 768px) {
+  .heroSection {
+    padding: var(--spacing-16) var(--spacing-4);
+  }
+}
+
+.heroContainer {
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.heroTitle {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin-top: 20vh;
+}
+
+.contentSection {
+  padding: var(--spacing-24) var(--spacing-8);
+}
+
+@media (max-width: 768px) {
+  .contentSection {
+    padding: var(--spacing-16) var(--spacing-4);
+  }
+}
+
+.container {
+  max-width: 1440px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: var(--spacing-16);
+  align-items: start;
+}
+
+@media (max-width: 1024px) {
+  .container {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-12);
+  }
+}
+
+.leftColumn {
+  position: sticky;
+  top: var(--spacing-32);
+}
+
+.contactCard {
+  background-color: rgba(0, 0, 0, 0.03);
+  border-radius: var(--border-radius-lg);
+  padding: var(--spacing-12);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-4);
+}
+
+.cardTitle {
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.socials {
+  display: flex;
+  gap: var(--spacing-2);
+}
+
+.socialIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: rgba(0, 0, 0, 0.05);
+  color: var(--text-primary);
+  transition: all var(--transition-fast);
+}
+
+.socialIcon:hover {
+  background-color: var(--primary-dark);
+  color: var(--text-light);
+}
+
+.cardBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-1);
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+.cardLabel {
+  font-size: 0.85rem;
+  margin-bottom: var(--spacing-1);
+}
+
+.cardValue {
+  font-size: 1.25rem;
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.cardValue:hover {
+  color: var(--gold);
+}
+
+.formTitle {
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--primary-dark);
+  margin-bottom: var(--spacing-12);
+}
